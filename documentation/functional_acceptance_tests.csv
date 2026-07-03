@@ -1,0 +1,7 @@
+test_case,expected_result,actual_result,status,date_tested,application_version
+app startup,Pass,Pass,Pass,2026-07-03,3.0.0
+schema validation,Pass,Pass,Pass,2026-07-03,3.0.0
+page validation,Pass,Pass,Pass,2026-07-03,3.0.0
+merge rules,Pass,Pass,Pass,2026-07-03,3.0.0
+database export,Pass,Pass,Pass,2026-07-03,3.0.0
+OpenAI client mocked behaviour,Pass,Pass,Pass,2026-07-03,3.0.0

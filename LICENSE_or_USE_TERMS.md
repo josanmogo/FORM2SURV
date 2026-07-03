@@ -1,0 +1,1 @@
+FORM2SURV was prepared as a Tsinghua University MPH capstone proof-of-concept. Public demonstration use is limited to synthetic or appropriately de-identified CRFs unless an authorised institutional environment is configured.

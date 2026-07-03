@@ -1,0 +1,2 @@
+Exact thesis Prompt V2 is required before FORM2SURV can start.
+Copy Appendix B Prompt V2 into prompts/v2_prompt.txt.

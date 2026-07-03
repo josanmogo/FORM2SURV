@@ -1,0 +1,11 @@
+PAGE CONTEXT
+
+This is page {PAGE_NUMBER} of {TOTAL_PAGES} from one case report form.
+
+Extract only information clearly visible on this page.
+
+For every schema field that is not clearly present on this page, return null.
+
+Do not infer information from the page number, layout, neighbouring pages, filename, record identifier, or previous extractions.
+
+Return exactly one JSON object conforming to the required schema.

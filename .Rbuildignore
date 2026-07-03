@@ -1,0 +1,7 @@
+^renv$
+^renv\.lock$
+^\.Renviron$
+^\.Rprofile$
+^\.Rhistory$
+^\.DS_Store$
+^tests$

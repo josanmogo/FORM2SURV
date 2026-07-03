@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="FORM2SURV mark">
+  <rect width="96" height="96" rx="20" fill="#5B2A86"/>
+  <rect x="18" y="16" width="36" height="50" rx="4" fill="#FFFFFF"/>
+  <path d="M26 28h20M26 38h20M26 48h14" stroke="#5B2A86" stroke-width="4" stroke-linecap="round"/>
+  <rect x="60" y="31" width="18" height="8" rx="2" fill="#EFE7F5"/>
+  <rect x="60" y="45" width="18" height="8" rx="2" fill="#EFE7F5"/>
+  <rect x="60" y="59" width="18" height="8" rx="2" fill="#EFE7F5"/>
+  <path d="M47 70l8 8 20-23" fill="none" stroke="#3FA46A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

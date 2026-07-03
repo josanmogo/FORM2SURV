@@ -1,0 +1,8 @@
+.Renviron
+.DS_Store
+.Rhistory
+.RData
+rsconnect/
+*.log
+tmp/
+FORM2SURV_bundle/

@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "sex": {
+      "type": ["string", "null"],
+      "enum": ["Mujer", "Hombre", null]
+    },
+    "dob_yyyy": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}$"
+    },
+    "dob_mm": {
+      "type": ["string", "null"],
+      "pattern": "^(0[1-9]|1[0-2])$"
+    },
+    "dob_dd": {
+      "type": ["string", "null"],
+      "pattern": "^(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "indigenous_group": {
+      "type": ["boolean", "null"]
+    },
+    "symptom_onset_date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "admission_date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "notification_date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "sample_taken": {
+      "type": ["boolean", "null"]
+    },
+    "sample_result": {
+      "type": ["string", "null"]
+    },
+    "diabetes": {
+      "type": ["boolean", "null"]
+    },
+    "hypertension": {
+      "type": ["boolean", "null"]
+    },
+    "probable_diagnosis": {
+      "type": ["string", "null"]
+    },
+    "evolution": {
+      "type": ["integer", "null"]
+    },
+    "icu_admission": {
+      "type": ["boolean", "null"]
+    }
+  },
+  "required": [
+    "sex",
+    "dob_yyyy",
+    "dob_mm",
+    "dob_dd",
+    "indigenous_group",
+    "symptom_onset_date",
+    "admission_date",
+    "notification_date",
+    "sample_taken",
+    "sample_result",
+    "diabetes",
+    "hypertension",
+    "probable_diagnosis",
+    "evolution",
+    "icu_admission"
+  ],
+  "additionalProperties": false
+}

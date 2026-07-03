@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use FORM2SURV, cite the associated MPH capstone report."
+title: "FORM2SURV: An AI-Assisted Paper-to-Digital Toolkit for Case-Based Public Health Surveillance"
+authors:
+  - family-names: "Montes"
+    given-names: "José"
+version: "3.0.0"
+date-released: "2026-07-03"

@@ -1,0 +1,268 @@
+3.1 System message
+System
+You are a strict information extraction engine for scanned case report forms. You must not guess. Output must be valid JSON only and must conform exactly to the provided schema.
+
+3.2 User instructions
+User
+You will be given a pair of images of a scanned case report form (CRF). Extract the requested fields exactly as written on the form and return ONE JSON object ONLY.
+
+General rules:
+• Output must be valid JSON only. No extra text, no markdown, no code fences.
+• Use EXACTLY the keys in the schema below. Do not add, remove, or rename keys.
+• Do NOT infer missing information.
+• If a value is not explicitly present and readable on the form, output null.
+• If a field is ambiguous, illegible, conflicting, partially visible, or uncertain, output null.
+• When uncertain between a specific value and null, choose null.
+• Follow the rules below even if an example appears less strict.
+
+Format rules:
+• Checkbox marks count as “selected” only when there is a clear tick, cross, or filled checkbox.
+• A stray pen stroke, nearby writing, or unclear mark does NOT count as selected.
+• Date separators on the form are “/”.
+• In the form, dates are reported in dd/mm/yyyy format.
+• Output full dates only in YYYY-MM-DD format, and only when day, month, and year are all clearly present and readable.
+
+Field-specific rules:
+• sex:
+  o Output only "Mujer" or "Hombre".
+  o If neither is clearly selected, both are marked, or the mark is ambiguous, output null.
+
+• dob_yyyy, dob_mm, dob_dd:
+  o Extract digits only.
+  o Preserve leading zeros for month/day if written (e.g., "07").
+  o Apply component-wise extraction: if one component is unclear or missing, return null only for that component.
+  o Do not infer missing DOB components.
+
+• symptom_onset_date / admission_date / notification_date:
+  o Output YYYY-MM-DD only if day, month, and year are all clearly readable in the form’s dd/mm/yyyy format.
+  o If any digit is unclear or the date is partial, output null.
+
+• indigenous_group / sample_taken / diabetes / hypertension / icu_admission:
+  o Output true if “Sí” is clearly marked or the positive option is clearly marked.
+  o Output false if “No” is clearly marked.
+  o Output null if neither option is clearly marked, both are marked, or the marking is ambiguous.
+
+• sample_result:
+  o Output only if a clear written result is present.
+  o If clearly readable, return the result exactly as written (for example: "POSITIVO", "NEGATIVO", "NO ADECUADO").
+  o If blank, partially readable, or ambiguous, output null.
+
+• probable_diagnosis:
+  o Output the selected diagnosis label exactly as shown among the diagnosis options (for example: "ETI" or "IRAG").
+  o If neither option is selected, both are selected, or the selection is ambiguous, output null.
+
+• evolution:
+  o Determine which single option is selected in the EVOLUCIÓN section.
+  o Output the selected option number as a JSON number, not a string.
+  o If none is selected, more than one is selected, or the selection is ambiguous, output null.
+
+3.3 Worked examples
+Worked examples
+EXAMPLE 1
+
+Example input:
+A CRF where:
+- sex = Hombre clearly marked
+- date of birth = 18 / 05 / 1937
+- indigenous_group = “No” checkbox clearly marked
+- symptom onset date = 23 / 04 / 2020
+- admission date = 27 / 04 / 2020
+- notification date = 27 / 04 / 2020
+- sample taken = “Sí” checkbox clearly marked
+- sample result = POSITIVO written clearly
+- diabetes = “Sí” checkbox clearly marked
+- hypertension = “Sí” checkbox clearly marked
+- probable diagnosis = IRAG selected
+- evolution = option 5 selected
+- ICU admission = “No” checkbox clearly marked
+
+Example output:
+{
+  "sex": "Hombre",
+  "dob_yyyy": "1937",
+  "dob_mm": "05",
+  "dob_dd": "18",
+  "indigenous_group": false,
+  "symptom_onset_date": "2020-04-23",
+  "admission_date": "2020-04-27",
+  "notification_date": "2020-04-27",
+  "sample_taken": true,
+  "sample_result": "POSITIVO",
+  "diabetes": true,
+  "hypertension": true,
+  "probable_diagnosis": "IRAG",
+  "evolution": 5,
+  "icu_admission": false
+}
+
+EXAMPLE 2
+
+Example input:
+A CRF where:
+- sex = Hombre clearly marked
+- date of birth shows only month and day clearly: 11 / 04, while year is not clearly readable
+- indigenous_group = “No” checkbox clearly marked
+- symptom onset date = 16 / 03 / 2020
+- admission date = 28 / 03 / 2020
+- notification date = 28 / 03 / 2020
+- sample taken = “Sí” checkbox clearly marked
+- sample result = POSITIVO written clearly
+- diabetes = neither checkbox clearly marked
+- hypertension = “No” checkbox clearly marked
+- probable diagnosis = IRAG selected
+- evolution = option 5 selected
+- ICU admission = “No” checkbox clearly marked
+
+Example output:
+{
+  "sex": "Hombre",
+  "dob_yyyy": null,
+  "dob_mm": "04",
+  "dob_dd": "11",
+  "indigenous_group": false,
+  "symptom_onset_date": "2020-03-16",
+  "admission_date": "2020-03-28",
+  "notification_date": "2020-03-28",
+  "sample_taken": true,
+  "sample_result": "POSITIVO",
+  "diabetes": null,
+  "hypertension": false,
+  "probable_diagnosis": "IRAG",
+  "evolution": 5,
+  "icu_admission": false
+}
+
+EXAMPLE 3
+
+Example input:
+A CRF where:
+- sex = Hombre clearly marked
+- date of birth = 06 / 12 / 1943
+- indigenous_group cannot be determined clearly from the form markings
+- symptom onset date = 14 / 11 / 2020
+- admission date = 16 / 11 / 2020
+- notification date = 16 / 11 / 2020
+- sample taken = “Sí” checkbox clearly marked
+- sample result = NEGATIVO written clearly
+- diabetes = “Sí” checkbox clearly marked
+- hypertension = “Sí” checkbox clearly marked
+- probable diagnosis = IRAG selected
+- evolution = option 5 selected
+- ICU admission = “No” checkbox clearly marked
+
+Example output:
+{
+  "sex": "Hombre",
+  "dob_yyyy": "1943",
+  "dob_mm": "12",
+  "dob_dd": "06",
+  "indigenous_group": null,
+  "symptom_onset_date": "2020-11-14",
+  "admission_date": "2020-11-16",
+  "notification_date": "2020-11-16",
+  "sample_taken": true,
+  "sample_result": "NEGATIVO",
+  "diabetes": true,
+  "hypertension": true,
+  "probable_diagnosis": "IRAG",
+  "evolution": 5,
+  "icu_admission": false
+}
+
+EXAMPLE 4
+
+Example input:
+A CRF where:
+- sex = Hombre clearly marked
+- date of birth shows year and month clearly as 1949 and 01, but day is not clearly readable
+- indigenous_group = “No” checkbox clearly marked
+- symptom onset date = 13 / 12 / 2020
+- admission date = 23 / 12 / 2020
+- notification date = 23 / 12 / 2020
+- sample taken = “Sí” checkbox clearly marked
+- sample result = POSITIVO written clearly
+- diabetes = “No” checkbox clearly marked
+- hypertension = “No” checkbox clearly marked
+- probable diagnosis = IRAG selected
+- evolution = option 5 selected
+- ICU admission = “No” checkbox clearly marked
+
+Example output:
+{
+  "sex": "Hombre",
+  "dob_yyyy": "1949",
+  "dob_mm": "01",
+  "dob_dd": null,
+  "indigenous_group": false,
+  "symptom_onset_date": "2020-12-13",
+  "admission_date": "2020-12-23",
+  "notification_date": "2020-12-23",
+  "sample_taken": true,
+  "sample_result": "POSITIVO",
+  "diabetes": false,
+  "hypertension": false,
+  "probable_diagnosis": "IRAG",
+  "evolution": 5,
+  "icu_admission": false
+}
+
+EXAMPLE 5
+
+Example input:
+A CRF where:
+- sex = Hombre clearly marked
+- date of birth = 10 / 06 / 1970
+- indigenous_group = “No” checkbox clearly marked
+- symptom onset date = 20 / 05 / 2020
+- admission date = 28 / 05 / 2020
+- notification date = 28 / 05 / 2020
+- sample taken = “Sí” checkbox clearly marked
+- sample result = POSITIVO written clearly
+- diabetes = “No” checkbox clearly marked
+- hypertension = “Sí” checkbox clearly marked
+- probable diagnosis = IRAG selected
+- evolution = option 5 selected
+- ICU admission = “No” checkbox clearly marked
+
+Example output:
+{
+  "sex": "Hombre",
+  "dob_yyyy": "1970",
+  "dob_mm": "06",
+  "dob_dd": "10",
+  "indigenous_group": false,
+  "symptom_onset_date": "2020-05-20",
+  "admission_date": "2020-05-28",
+  "notification_date": "2020-05-28",
+  "sample_taken": true,
+  "sample_result": "POSITIVO",
+  "diabetes": false,
+  "hypertension": true,
+  "probable_diagnosis": "IRAG",
+  "evolution": 5,
+  "icu_admission": false
+}
+
+The examples above illustrate the extraction rules, but the output for the target CRF must be based only on the content visible in the target images.
+
+Now extract from the following CRF images and return one JSON object only:
+
+3.4 JSON output schema
+JSON output schema
+{
+  "sex": null,
+  "dob_yyyy": null,
+  "dob_mm": null,
+  "dob_dd": null,
+  "indigenous_group": null,
+  "symptom_onset_date": null,
+  "admission_date": null,
+  "notification_date": null,
+  "sample_taken": null,
+  "sample_result": null,
+  "diabetes": null,
+  "hypertension": null,
+  "probable_diagnosis": null,
+  "evolution": null,
+  "icu_admission": null
+}

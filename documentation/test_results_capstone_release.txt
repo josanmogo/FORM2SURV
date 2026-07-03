@@ -1,0 +1,11 @@
+Date tested: 2026-07-03
+Release version: 3.0.0
+Archive identifier: FORM2SURV_capstone_release_v3.0.0
+R version: 4.5.2
+Operating system: macOS-26.5.1-arm64-arm-64bit
+Command: setwd("FORM2SURV"); testthat::test_dir("tests/testthat")
+Passed checks: 43
+Failures: 0
+Warnings: 0
+Skipped checks: 0
+API behaviour: local or mocked; no live paid API calls.

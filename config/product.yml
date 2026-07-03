@@ -1,0 +1,14 @@
+app_name: FORM2SURV
+app_version: 3.0.0
+release_date: 2026-07-03
+prompt_version: V2
+prompt_configuration: V2 page-orchestrated extraction prompt
+schema_version: FORM2SURV-CRF-V2-1.0
+template_name: Mexico City COVID-19 CRF - thesis V2
+validation_status: The extraction configuration was internally evaluated using 200 reconstructed CRFs. The deployed Shiny application operationalises the final workflow but requires separate end-to-end and external validation.
+intended_use: Controlled demonstration and supervised first-pass digitisation using synthetic or appropriately de-identified CRFs.
+prohibited_use: Autonomous entry into official surveillance databases or use with identifiable data in an unauthorised environment.
+author: José Montes
+affiliation: Tsinghua University, Vanke School of Public Health
+contact: josea_montes@hotmail.com
+repository_url: Not yet published

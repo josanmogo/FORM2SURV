@@ -1,0 +1,4 @@
+OPENAI_API_KEY=replace_with_authorised_key
+OPENAI_MODEL=gpt-5.4-mini
+FORM2SURV_MAX_FILE_MB=20
+FORM2SURV_MAX_TOTAL_MB=60
