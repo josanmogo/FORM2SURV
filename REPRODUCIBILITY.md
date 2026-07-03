@@ -34,7 +34,7 @@ testthat::test_dir("tests/testthat")
 
 Automated tests use local or mocked behaviour and do not make live paid API calls.
 
-Final capstone test run: 43 passing checks, 0 failures, 0 warnings and 0 skipped checks on 2026-07-03 under R 4.5.2. The local release commit used for this package was `b13bf9353a2ddab2fa045d99f6e990b34a241407`.
+Final capstone test run: 43 passing checks, 0 failures, 0 warnings and 0 skipped checks on 2026-07-03 under R 4.5.2. The local release tag is `v3.0.0`; the final commit hash should be read with `git rev-parse HEAD` from the released source tree.
 
 ## Boundary of reproducibility
 
