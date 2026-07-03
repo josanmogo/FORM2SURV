@@ -4,6 +4,12 @@ Release identity: FORM2SURV 3.0.0
 
 FORM2SURV is reproducible as a versioned software workflow and documentation package. Exact live extraction outputs may not be fully reproducible because they depend on a hosted multimodal model whose behaviour and availability may change over time.
 
+Repository: https://github.com/josanmogo/FORM2SURV
+
+Deployed demonstration application: https://josanmogo-form2surv.share.connect.posit.cloud/
+
+Authoritative capstone archive: `FORM2SURV_capstone_release_v3.0.0.zip`
+
 ## Requirements
 
 - R 4.5.2 was used for the capstone release.
@@ -27,6 +33,8 @@ testthat::test_dir("tests/testthat")
 ```
 
 Automated tests use local or mocked behaviour and do not make live paid API calls.
+
+Final capstone test run: 43 passing checks, 0 failures, 0 warnings and 0 skipped checks on 2026-07-03 under R 4.5.2. The local release commit used for this package was `b13bf9353a2ddab2fa045d99f6e990b34a241407`.
 
 ## Boundary of reproducibility
 

@@ -1,9 +1,11 @@
 Date tested: 2026-07-03
 Release version: 3.0.0
 Archive identifier: FORM2SURV_capstone_release_v3.0.0
+Repository: https://github.com/josanmogo/FORM2SURV
+Local release commit: b13bf9353a2ddab2fa045d99f6e990b34a241407
 R version: 4.5.2
 Operating system: macOS-26.5.1-arm64-arm-64bit
-Command: setwd("FORM2SURV"); testthat::test_dir("tests/testthat")
+Command: testthat::test_dir("tests/testthat")
 Passed checks: 43
 Failures: 0
 Warnings: 0

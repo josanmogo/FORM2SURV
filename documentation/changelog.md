@@ -14,6 +14,8 @@
 - Changed approved JSON to include approval metadata and the verified record.
 - Updated database builder to reject unapproved or incompatible JSON.
 - Added product documentation: quick-start guide, known limitations, and functional acceptance-test matrix.
+- Added verified public repository metadata for `https://github.com/josanmogo/FORM2SURV`.
+- Refreshed reproducibility documentation for the final capstone evidence package.
 
 ## Version 2.0.0
 

@@ -1,9 +1,9 @@
 Package: FORM2SURV
 Title: AI-Assisted Paper-to-Digital Toolkit for Case-Based Public Health Surveillance
-Version: 0.1.0
-Authors@R: person("Jose", "Montes", role = c("aut", "cre"), email = "example@example.com")
+Version: 3.0.0
+Authors@R: person("Jose", "Montes", role = c("aut", "cre"), email = "josea_montes@hotmail.com")
 Description: A supervised human-in-the-loop Shiny toolkit for converting scanned or photographed case report forms into structured surveillance data using page-level multimodal extraction, strict JSON validation, deterministic merging, human verification, and CSV database export.
-License: MIT
+License: MIT + file LICENSE_or_USE_TERMS.md
 Encoding: UTF-8
 Imports:
     shiny,

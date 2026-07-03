@@ -4,5 +4,18 @@ title: "FORM2SURV: An AI-Assisted Paper-to-Digital Toolkit for Case-Based Public
 authors:
   - family-names: "Montes"
     given-names: "José"
+    affiliation: "Tsinghua University, Vanke School of Public Health"
 version: "3.0.0"
 date-released: "2026-07-03"
+repository-code: "https://github.com/josanmogo/FORM2SURV"
+url: "https://josanmogo-form2surv.share.connect.posit.cloud/"
+type: software
+preferred-citation:
+  type: thesis
+  title: "Development and Validation of an AI-Assisted Digitisation Toolkit for Public Health Surveillance Forms"
+  authors:
+    - family-names: "Montes"
+      given-names: "José"
+  institution:
+    name: "Tsinghua University, Vanke School of Public Health"
+  year: 2026

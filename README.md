@@ -8,6 +8,10 @@ FORM2SURV is designed to reduce the paper-to-digital bottleneck in hybrid case-b
 
 FORM2SURV is a supervised first-pass digitisation toolkit. It does not support autonomous incorporation of AI-generated values into official surveillance systems.
 
+Deployed demonstration application: https://josanmogo-form2surv.share.connect.posit.cloud/
+
+Source-code repository: https://github.com/josanmogo/FORM2SURV
+
 ## Public-Health Problem
 
 Hybrid surveillance programmes often continue to rely on handwritten or scanned case report forms. Manual transcription can delay availability of line-list data and increase repetitive workload. FORM2SURV demonstrates a supervised workflow for turning CRF images into structured JSON and a consolidated CSV database while keeping final review in human hands.
@@ -41,6 +45,8 @@ Product metadata is stored in `config/product.yml`.
 - Schema version: FORM2SURV-CRF-V2-1.0
 - Release date: 2026-07-03
 - Validation status: internally evaluated extraction configuration; deployed application pending end-to-end and external validation.
+- Repository: https://github.com/josanmogo/FORM2SURV
+- Release archive: `FORM2SURV_capstone_release_v3.0.0.zip`
 
 ## Installation
 
@@ -83,6 +89,10 @@ shiny::runApp()
 ## Demonstration Mode
 
 Version 3.0.0 improves tutorial guidance but does not yet include a complete bundled offline demonstration record. This is listed as a known limitation and planned improvement.
+
+## Screenshots
+
+Application screenshots used in the capstone documentation are stored in `www/` as tutorial images.
 
 ## Privacy Warning
 
