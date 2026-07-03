@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use FORM2SURV, cite the associated MPH capstone report."
 title: "FORM2SURV: An AI-Assisted Paper-to-Digital Toolkit for Case-Based Public Health Surveillance"
 authors:
-  - family-names: "Montes"
-    given-names: "José"
+  - family-names: "Montes-Gonzalez"
+    given-names: "José Antonio"
     affiliation: "Tsinghua University, Vanke School of Public Health"
 version: "3.0.0"
 date-released: "2026-07-03"
@@ -14,8 +14,8 @@ preferred-citation:
   type: thesis
   title: "Development and Validation of an AI-Assisted Digitisation Toolkit for Public Health Surveillance Forms"
   authors:
-    - family-names: "Montes"
-      given-names: "José"
+    - family-names: "Montes-González"
+      given-names: "José Antonio"
   institution:
     name: "Tsinghua University, Vanke School of Public Health"
   year: 2026
