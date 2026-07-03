@@ -90,13 +90,10 @@ shiny::runApp()
 
 Version 3.0.0 improves tutorial guidance but does not yet include a complete bundled offline demonstration record. This is listed as a known limitation and planned improvement.
 
-<<<<<<< HEAD
 ## Screenshots
 
 Application screenshots used in the capstone documentation are stored in `www/` as tutorial images.
 
-=======
->>>>>>> 6a157cc64d7a15571601bfed8c0754b54075403c
 ## Privacy Warning
 
 The public demonstration environment is not authorised for identifiable patient or surveillance data. Use only synthetic or appropriately de-identified forms unless you are authorised to use the configured institutional environment.
